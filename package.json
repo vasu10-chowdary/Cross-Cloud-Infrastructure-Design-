@@ -1,0 +1,13 @@
+{
+  "name": "cross-cloud-infrastructure",
+  "version": "1.0.0",
+  "description": "Cross-Cloud Resilient Infrastructure",
+  "scripts": {
+    "start": "python -m pip install -r app/requirements.txt && cd app && python -m uvicorn main:app --reload --port 8000",
+    "docker:build": "docker build -t cross-cloud-app ./app",
+    "docker:run": "docker run -p 8000:8000 -e CLOUD_PROVIDER=\"Local Docker\" cross-cloud-app",
+    "ai:start": "python -m pip install -r ai_failover/requirements.txt && cd ai_failover && python predictor.py"
+  },
+  "author": "",
+  "license": "ISC"
+}
